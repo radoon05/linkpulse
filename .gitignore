@@ -1,0 +1,5 @@
+data/
+linkpulse
+linkpulse.exe
+*.log
+.env

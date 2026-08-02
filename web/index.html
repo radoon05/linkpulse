@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1015">
+  <title>LinkPulse — Uptime Monitor</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span>LP</span> LINKPULSE</a>
+    <div class="header-status"><i></i> MONITORING ACTIVE</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">UPTIME, WITHOUT THE GUESSWORK</p>
+      <div class="hero-row">
+        <h1>Know when<br>things <em>break.</em></h1>
+        <p>Monitor response time and availability from one quiet, focused dashboard.</p>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Overview">
+      <article><span>MONITORS</span><strong id="totalCount">0</strong><small>configured endpoints</small></article>
+      <article><span>OPERATIONAL</span><strong id="upCount">0</strong><small>responding normally</small></article>
+      <article><span>AVG RESPONSE</span><strong id="avgLatency">—</strong><small>latest checks</small></article>
+      <article><span>ISSUES</span><strong id="downCount">0</strong><small>need attention</small></article>
+    </section>
+
+    <section class="monitor-section">
+      <div class="section-head"><div><p>LIVE STATUS</p><h2>Your monitors</h2></div><button id="openModal">+ Add monitor</button></div>
+      <div id="emptyState" class="empty">
+        <div class="radar"><span></span></div><h3>No signals yet</h3><p>Add your first website or API endpoint to start monitoring it.</p><button id="emptyAdd">Create first monitor</button>
+      </div>
+      <div id="monitorGrid" class="monitor-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="monitorDialog">
+    <form id="monitorForm">
+      <div class="modal-head"><div><p>NEW ENDPOINT</p><h2>Add a monitor</h2></div><button type="button" id="closeModal" aria-label="Close">×</button></div>
+      <label>DISPLAY NAME<input name="name" required maxlength="60" placeholder="Production API"></label>
+      <label>URL<input name="url" type="url" required placeholder="https://api.example.com/health"></label>
+      <label>CHECK INTERVAL<select name="intervalSeconds"><option value="30">Every 30 seconds</option><option value="60" selected>Every minute</option><option value="300">Every 5 minutes</option><option value="900">Every 15 minutes</option></select></label>
+      <p id="formError" class="error"></p>
+      <button class="submit" type="submit">Start monitoring →</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
